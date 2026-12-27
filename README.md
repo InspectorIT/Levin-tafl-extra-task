@@ -179,7 +179,7 @@ python --version
 
 Для проверки используется следующий фрагмент программы:
 
-```c
+```python
 if (counter == 10) {
     return counter + 5;
 }
