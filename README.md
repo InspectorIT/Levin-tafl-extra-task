@@ -16,13 +16,97 @@
 
 Размеры автоматов: НКА — 39 состояний, ДКА — 19, минимальный ДКА — 17.
 
-## Запуск
+## Запуск с самого начала
 
-Нужен Python 3.11 или новее, сторонние библиотеки не требуются.
+### 1. Установите Python и Git
+
+Нужен Python 3.11 или новее. Сторонние библиотеки и виртуальное окружение
+не требуются.
+
+- **Windows:** скачайте установщики с https://www.python.org/downloads/ и
+  https://git-scm.com/download/win. При установке Python отметьте пункт
+  *Add python.exe to PATH*.
+- **Linux (Ubuntu, Debian):**
+
+  ```bash
+  sudo apt update
+  sudo apt install python3 git
+  ```
+
+Проверьте версии в новом окне терминала:
 
 ```bash
-python main.py                      # разобрать examples/demo.src
-python main.py путь/к/файлу         # разобрать свой файл
-python main.py --tables             # таблицы переходов
-python -m unittest discover -v      # тесты
+python --version    # в Linux: python3 --version
+git --version
 ```
+
+### 2. Скачайте проект
+
+```bash
+git clone https://github.com/InspectorIT/Levin-tafl-extra-task.git
+cd Levin-tafl-extra-task
+```
+
+Без Git: на странице репозитория нажмите **Code → Download ZIP**, распакуйте
+архив и откройте терминал в папке, где лежит `main.py`.
+
+Все следующие команды выполняются из этой папки. В Linux вместо `python`
+пишите `python3`.
+
+### 3. Разберите пример
+
+```bash
+python main.py
+```
+
+Программа прочитает `examples/demo.src` и выведет пары «токен — лексема»:
+
+```text
+IF          if
+LPAREN      (
+IDENTIFIER  counter
+EQUAL       ==
+...
+```
+
+### 4. Разберите свой файл
+
+Создайте в папке проекта файл `test.src` (кодировка UTF-8), например:
+
+```text
+while (x != 0) {
+    return x - 1;
+}
+```
+
+и передайте путь к нему:
+
+```bash
+python main.py test.src
+```
+
+Оператора присваивания `=` в языке нет, на нём лексер сообщит об ошибке.
+
+### 5. Посмотрите автоматы
+
+```bash
+python main.py --tables
+```
+
+Выводятся число состояний и таблицы переходов ДКА до и после минимизации.
+Начальное состояние имеет номер 0.
+
+### 6. Запустите тесты
+
+```bash
+python -m unittest discover -v
+```
+
+В конце должно быть `OK`.
+
+### Если что-то не работает
+
+- `python` не найден: в Windows попробуйте `py`, в Linux `python3`.
+- `can't open file ... main.py`: терминал открыт не в папке проекта.
+- `FileNotFoundError`: проверьте путь к своему файлу. Путь с пробелами
+  возьмите в кавычки.
